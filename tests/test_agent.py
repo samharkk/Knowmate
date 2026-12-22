@@ -133,6 +133,27 @@ def test_memory_extraction_is_stored(tmp_path):
     assert [m.content for m in agent.memory.list("u1")] == ["用户偏好表格对比"]
 
 
+def test_use_memory_false_skips_recall_and_extraction(tmp_path):
+    agent = make_agent(tmp_path)
+    agent.memory.add("u1", "用户看数据喜欢用表格", "preference", 4)
+    extracted = {"called": False}
+
+    def fake_extract(u, a, existing):
+        extracted["called"] = True
+        return MemoryExtraction()
+
+    agent._extract_memories = fake_extract
+
+    result_on = agent.run_turn("u1", "s-mem-on", "RAG 有哪些阶段？")
+    assert result_on.used_memories == [{"category": "preference", "content": "用户看数据喜欢用表格"}]
+    assert extracted["called"] is True
+
+    extracted["called"] = False
+    result_off = agent.run_turn("u1", "s-mem-off", "RAG 有哪些阶段？", use_memory=False)
+    assert result_off.used_memories == []
+    assert extracted["called"] is False
+
+
 def test_messages_written_to_short_term(tmp_path):
     agent = make_agent(tmp_path)
     agent.run_turn("u1", "s1", "RAG 有哪些阶段？")

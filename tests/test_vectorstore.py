@@ -30,6 +30,7 @@ def test_ingest_search_delete_roundtrip(tmp_path, fake_embeddings):
     assert hits[0].score > 0.99
 
     assert [d.source for d in kb.list_docs()] == ["rag.md"]
+    assert kb.get_doc_chunks(info.doc_id) == [TEXT]
 
     kb.delete_doc(info.doc_id)
     assert kb.search(TEXT, k=3, threshold=0.0) == []

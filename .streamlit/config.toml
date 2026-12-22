@@ -1,17 +1,21 @@
 [theme]
 base = "light"
-primaryColor = "#c2410c"
-backgroundColor = "#f7f4ee"
-secondaryBackgroundColor = "#f1ece3"
-textColor = "#1f1b16"
-borderColor = "#e4dcd0"
-linkColor = "#9a3412"
-baseRadius = "0.5rem"
-buttonRadius = "0.5rem"
+primaryColor = "#007AFF"
+backgroundColor = "#F2F2F7"
+secondaryBackgroundColor = "#FFFFFF"
+textColor = "#1C1C1E"
+borderColor = "#E5E5EA"
+linkColor = "#007AFF"
+baseRadius = "0.75rem"
+buttonRadius = "0.75rem"
 baseFontSize = 15
-font = "'Noto Sans SC', 'Source Han Sans SC', 'Microsoft YaHei UI', 'PingFang SC', sans-serif"
-codeFont = "'JetBrains Mono', 'Cascadia Mono', Consolas, monospace"
-headingFontWeights = [600]
+font = "-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'SF Pro Text', 'PingFang SC', 'Microsoft YaHei', sans-serif"
+codeFont = "'SF Mono', 'JetBrains Mono', 'Cascadia Mono', Consolas, monospace"
+headingFontWeights = [700]
+
+[server]
+# 与界面提示保持一致：单文件上传上限 5 MB（文件上传器与对话附件共用）
+maxUploadSize = 5
 
 [client]
 toolbarMode = "minimal"

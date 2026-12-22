@@ -48,6 +48,7 @@ class TurnResult:
     tool_names: list[str] = field(default_factory=list)
     retrieved_refs: list[str] = field(default_factory=list)
     valid_refs: list[str] = field(default_factory=list)
+    used_memories: list[dict] = field(default_factory=list)  # 本轮注入提示词的长期记忆 [{"category","content"}]
 
 
 class KnowMateAgent:
@@ -252,18 +253,23 @@ class KnowMateAgent:
         return build_evidence_fallback(turn.retrieved)
 
     # ---------- 主流程 ----------
-    def run_turn(self, user_id: str, session_id: str, message: str) -> TurnResult:
+    def run_turn(self, user_id: str, session_id: str, message: str, *, use_memory: bool = True) -> TurnResult:
+        """处理一轮对话。
+
+        use_memory=False 时：不召回长期记忆（不注入提示词），本轮结束后也不自动抽取/写入记忆。
+        """
         from langgraph.errors import GraphRecursionError
 
         with self.tracer.start_trace(
-            "turn", input={"message": message, "user_id": user_id, "session_id": session_id}
+            "turn",
+            input={"message": message, "user_id": user_id, "session_id": session_id, "use_memory": use_memory},
         ) as trace:
             turn = TurnState(user_id=user_id, session_id=session_id, message=message)
             guard: ToolGuard | None = None
 
             self.short_term.ensure_session(session_id, user_id)
             history = self._load_history(session_id)
-            recalled = self.memory.recall(user_id, message, k=self.settings.memory_top_k)
+            recalled = self.memory.recall(user_id, message, k=self.settings.memory_top_k) if use_memory else []
             memory_block = build_memory_block(recalled)
             decision = self._route(message, memory_block)
 
@@ -314,12 +320,13 @@ class KnowMateAgent:
                 self.short_term.maybe_summarize(session_id, self._summarize)
             except Exception:
                 pass
-            try:
-                existing = [m.content for m in self.memory.list(user_id)]
-                extraction = self._extract_memories(message, answer, existing)
-                self.memory.store_extraction(user_id, extraction)
-            except Exception:
-                pass
+            if use_memory:
+                try:
+                    existing = [m.content for m in self.memory.list(user_id)]
+                    extraction = self._extract_memories(message, answer, existing)
+                    self.memory.store_extraction(user_id, extraction)
+                except Exception:
+                    pass
 
             return TurnResult(
                 answer=answer,
@@ -331,4 +338,5 @@ class KnowMateAgent:
                 tool_names=[name for name, _args, _res in guard.history] if guard else [],
                 retrieved_refs=turn.retrieved_refs,
                 valid_refs=[h.ref for h in turn.retrieved],
+                used_memories=[{"category": m.category, "content": m.content} for m in recalled],
             )

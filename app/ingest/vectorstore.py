@@ -118,3 +118,18 @@ class KnowledgeBase:
                 counts[doc_id] = DocInfo(doc_id=doc_id, source=str(meta.get("source", "")), chunks=0)
             counts[doc_id].chunks += 1
         return sorted(counts.values(), key=lambda d: d.source)
+
+    def get_doc_chunks(self, doc_id: str) -> list[str]:
+        """按 chunk_index 顺序返回某篇文档的全部片段文本（用于界面预览 / 调试）。"""
+        try:
+            data = self.vectorstore.get(where={"doc_id": doc_id}, include=["documents", "metadatas"])
+        except Exception:
+            return []
+        docs = data.get("documents") or []
+        metas = data.get("metadatas") or []
+        pairs = [
+            (int((meta or {}).get("chunk_index", 0)), text or "")
+            for text, meta in zip(docs, metas)
+        ]
+        pairs.sort(key=lambda p: p[0])
+        return [text for _, text in pairs]
