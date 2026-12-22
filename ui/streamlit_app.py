@@ -60,10 +60,16 @@ html, body, .stApp, [data-testid="stAppViewContainer"] {
 }
 .stApp { background: var(--km-bg); }
 [data-testid="stHeader"] { background: transparent; }
-[data-testid="stToolbar"], [data-testid="stDecoration"], #MainMenu, footer { display: none !important; }
+[data-testid="stDecoration"], [data-testid="stAppDeployButton"], [data-testid="stMainMenu"], #MainMenu, footer { display: none !important; }
+/* 侧边栏折叠后的“展开”按钮在 stToolbar 里，必须保持可见 */
+[data-testid="stExpandSidebarButton"], [data-testid="stSidebarCollapseButton"] {
+  display: inline-flex !important;
+  visibility: visible !important;
+}
+[data-testid="stExpandSidebarButton"] button { color: var(--km-text-2); }
 .block-container {
   max-width: 960px;
-  padding: 32px 32px 128px 32px;
+  padding: 56px 32px 128px 32px;
 }
 
 /* ---------- sidebar ---------- */
@@ -75,7 +81,7 @@ html, body, .stApp, [data-testid="stAppViewContainer"] {
 }
 [data-testid="stSidebar"] > div:first-child { width: 268px !important; }
 [data-testid="stSidebarContent"] { padding: 20px 16px 16px 16px; }
-[data-testid="stSidebarHeader"] { height: 0; padding: 0; }
+[data-testid="stSidebarHeader"] { height: 44px; padding: 8px 8px 0 0; }
 
 .km-brand { display: flex; align-items: center; gap: 10px; padding: 4px 8px 20px 8px; }
 .km-brand svg { flex: none; display: block; }
@@ -329,7 +335,7 @@ html, body, .stApp, [data-testid="stAppViewContainer"] {
 .km-dev-note { font-size: 12px; color: var(--km-muted); margin-top: 8px; }
 
 @media (max-width: 720px) {
-  .block-container { padding: 24px 16px 120px 16px; }
+  .block-container { padding: 56px 16px 120px 16px; }
   .km-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 </style>

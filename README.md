@@ -126,7 +126,7 @@ docker run --rm -p 8000:8000 --env-file .env knowmate
 
 ![对话页面](docs/screenshots/chat.png)
 
-更多截图：[空状态](docs/screenshots/chat-empty.png) · [写入记忆的对话](docs/screenshots/chat-memory.png) · [记忆](docs/screenshots/memory.png) · [知识库](docs/screenshots/knowledge.png) · [开发者调试页](docs/screenshots/dev-trace.png)
+更多截图：[空状态](docs/screenshots/chat-empty.png) · [记忆](docs/screenshots/memory.png) · [知识库](docs/screenshots/knowledge.png) · [开发者调试页](docs/screenshots/dev-trace.png)
 
 - **Trace 收藏在开发者模式**：不放进用户导航；在 URL 后加 `?dev=1`（或设置环境变量 `KNOWMATE_DEV=1`）后侧边栏才会出现「调试」页，展示统计卡、调用链树与原始 JSON。用户界面里不出现 trace id、命令行或“用户 ID”这类开发者字段。
 - **视觉方向**（用 [unslop](https://github.com/heydamir/unslop) by Damir Sokolovsky, CC BY 4.0 的方法论做的设计 pass）：暖纸色中性色（`#f7f4ee` 页面 / `#f1ece3` 侧栏 / `#fdfbf7` 卡片）+ 唯一强调色赭橙（`#c2410c`，只用于主操作、选中态与页码角标）；品牌标记是扁平书签；签名细节是每条回答下方的“页签式来源”（文件名 + `#片段号`）。中文排版用 `Noto Sans SC / 微软雅黑` 字体栈、正文行高 1.6~1.7，无 emoji、无渐变/发光。
