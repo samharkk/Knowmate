@@ -11,9 +11,9 @@
 - **显式工作流**：意图路由（结构化输出 + few-shot；复杂问题 CoT 拆子问题）→ 带守卫的工具循环 → grounding 校验 → 记忆更新 → trace 落盘。
 - **长期记忆与个性化**：短期滚动摘要 + 长期记忆（preference / interest / goal / fact，语义召回注入提示词）；记忆面板可查看、删除、清空。
 - **异常守卫**：同参重复 / A-B-A-B 交替循环检测、最大工具调用次数、最大步数（recursion_limit）兜底、grounding 幻觉校验（重生成 → 证据降级）、工具报错回喂、空检索拒答、结构化输出重试兜底。
-- **可观测性**：自研 tracer（span 树、耗时、token、状态），CLI / Streamlit 查看调用链，`analyze_trace` 自动标记异常模式，聚合统计（平均/P95 延迟、工具分布、循环事件、token）。
+- **可观测性**：自研 tracer（span 树、耗时、token、状态），CLI / 开发者调试页查看调用链，`analyze_trace` 自动标记异常模式，聚合统计（平均/P95 延迟、工具分布、循环事件、token）。Trace 是开发者工具，**不出现在普通用户的导航里**——URL 加 `?dev=1` 才出现「调试」页。
 - **评测体系**：30 条目评测集（单跳 10 / 复杂 5 / 无答案 5 / 工具与记忆 5 / 边界 5）、规则指标 + LLM judge、三组对比实验（baseline / full / no_grounding）与可复现报告。
-- **交付形态**：FastAPI 接口（`/docs` 自动文档）、Streamlit 四页界面、CLI 对话、Dockerfile、74 个离线单测 + 2 个真实 API 集成冒烟测试。
+- **交付形态**：FastAPI 接口（`/docs` 自动文档）、Streamlit 产品化界面（对话 / 知识库 / 记忆）、CLI 对话、Dockerfile、74 个离线单测 + 2 个真实 API 集成冒烟测试。
 
 ## 架构
 
@@ -64,7 +64,7 @@ cp .env.example .env
 # 5. 终端对话
 .venv/Scripts/python.exe -m app.cli
 
-# 6. Web 界面（聊天 / 知识库 / 记忆 / Trace）
+# 6. Web 界面（对话 / 知识库 / 记忆；开发者调试页加 ?dev=1，如 http://localhost:8501/?dev=1）
 .venv/Scripts/python.exe -m streamlit run ui/streamlit_app.py
 
 # 7. FastAPI（打开 http://127.0.0.1:8000/docs）
@@ -120,6 +120,17 @@ docker run --rm -p 8000:8000 --env-file .env knowmate
 
 完整复盘（含 trace 摘录、根因、修复前后对比、复现命令）见 [docs/bad_cases.md](docs/bad_cases.md)，trace 归档在 `docs/traces/`。
 
+## 界面
+
+面向普通用户只有三个页面：**对话**（建议问题、回答卡片 + “页签式”来源标签）、**知识库**（上传 / 文档列表 / 删除）、**记忆**（分类标签、重要度、单条删除、清空需二次确认）。
+
+![对话页面](docs/screenshots/chat.png)
+
+更多截图：[空状态](docs/screenshots/chat-empty.png) · [写入记忆的对话](docs/screenshots/chat-memory.png) · [记忆](docs/screenshots/memory.png) · [知识库](docs/screenshots/knowledge.png) · [开发者调试页](docs/screenshots/dev-trace.png)
+
+- **Trace 收藏在开发者模式**：不放进用户导航；在 URL 后加 `?dev=1`（或设置环境变量 `KNOWMATE_DEV=1`）后侧边栏才会出现「调试」页，展示统计卡、调用链树与原始 JSON。用户界面里不出现 trace id、命令行或“用户 ID”这类开发者字段。
+- **视觉方向**（用 [unslop](https://github.com/heydamir/unslop) by Damir Sokolovsky, CC BY 4.0 的方法论做的设计 pass）：暖纸色中性色（`#f7f4ee` 页面 / `#f1ece3` 侧栏 / `#fdfbf7` 卡片）+ 唯一强调色赭橙（`#c2410c`，只用于主操作、选中态与页码角标）；品牌标记是扁平书签；签名细节是每条回答下方的“页签式来源”（文件名 + `#片段号`）。中文排版用 `Noto Sans SC / 微软雅黑` 字体栈、正文行高 1.6~1.7，无 emoji、无渐变/发光。
+
 ## 设计取舍
 
 - **LangChain v1 `create_agent`（基于 LangGraph）+ 自写护栏包装器**：用框架拿到成熟的工具循环/消息状态/回调，但把循环检测放在纯 Python 的 `ToolGuard`（可离线单测），硬上限靠 `recursion_limit` + 捕获 `GraphRecursionError`，不绑定中间件内部细节。
@@ -149,7 +160,9 @@ knowmate/
 │  ├─ bad_cases.md / interview.md / demo_script.md
 │  ├─ eval_reports/ （三组报告 + .jsonl 逐题明细 + 记忆抽取抽样）
 │  ├─ traces/       bad case 对应 trace 归档
+│  ├─ screenshots/  界面截图
 │  └─ superpowers/  设计文档与实现计划
+├─ .streamlit/config.toml   主题配置（暖纸色 / 赭橙强调色）
 ├─ Dockerfile / requirements.txt / requirements.lock.txt / pytest.ini
 └─ README.md
 ```
@@ -167,5 +180,5 @@ knowmate/
 - 相似度阈值（0.35）依赖 bge-m3 的分数分布，换 embedding 模型需要重新校准；无答案题依赖阈值过滤“弱相关片段”。
 - LLM judge 存在波动，且已经发现过被免责声明绕过的真实案例（已通过 V2 提示词修复并留档）。
 - grounding 校验会把“检索次数、相似度分数”这类检索过程陈述误判为无依据（案例 3），当前会触发不必要的证据降级。
-- 单用户默认（`user_id` 预留、记忆按用户隔离，但无鉴权）；SQLite 与本地 Chroma 面向单机原型。
+- 单用户默认（`user_id` 预留、记忆按用户隔离，但无登录鉴权，Web 界面固定为用户 `default`）；SQLite 与本地 Chroma 面向单机原型。
 - Dockerfile 未在本机实际构建验证；示例知识库为自造笔记，评测结论仅对该规模/风格的知识库成立。

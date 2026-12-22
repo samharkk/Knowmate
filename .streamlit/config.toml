@@ -1,0 +1,21 @@
+[theme]
+base = "light"
+primaryColor = "#c2410c"
+backgroundColor = "#f7f4ee"
+secondaryBackgroundColor = "#f1ece3"
+textColor = "#1f1b16"
+borderColor = "#e4dcd0"
+linkColor = "#9a3412"
+baseRadius = "0.5rem"
+buttonRadius = "0.5rem"
+baseFontSize = 15
+font = "'Noto Sans SC', 'Source Han Sans SC', 'Microsoft YaHei UI', 'PingFang SC', sans-serif"
+codeFont = "'JetBrains Mono', 'Cascadia Mono', Consolas, monospace"
+headingFontWeights = [600]
+
+[client]
+toolbarMode = "minimal"
+showErrorDetails = "none"
+
+[browser]
+gatherUsageStats = false
