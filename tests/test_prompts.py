@@ -3,6 +3,7 @@ from app.agent.prompts import (
     BASIC_RAG_PROMPT_V1,
     CHITCHAT_SYSTEM_PROMPT_V1,
     GROUNDING_PROMPT_V1,
+    GROUNDING_PROMPT_V2,
     MEMORY_EXTRACT_PROMPT_V1,
     REFUSAL_TEMPLATE,
     ROUTER_PROMPT_V1,
@@ -19,6 +20,8 @@ def test_router_prompt_has_few_shot_examples_for_every_intent():
 def test_templates_format():
     g = GROUNDING_PROMPT_V1.format(question="Q", evidence="E", answer="A")
     assert "Q" in g and "E" in g and "A" in g
+    g2 = GROUNDING_PROMPT_V2.format(question="Q", evidence="E", answer="A")
+    assert "免责声明" in g2 and "Q" in g2 and "E" in g2 and "A" in g2
     b = BASIC_RAG_PROMPT_V1.format(context="上下文")
     assert "上下文" in b
     m = MEMORY_EXTRACT_PROMPT_V1.format(existing="- x", user_message="u", assistant_message="a")

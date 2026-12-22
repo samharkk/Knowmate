@@ -4,7 +4,7 @@ from typing import Any
 
 from langchain_core.messages import SystemMessage
 
-from app.agent.prompts import MEMORY_EXTRACT_PROMPT_V1, SUMMARIZE_PROMPT_V1
+from app.agent.prompts import MEMORY_EXTRACT_PROMPT_V2, SUMMARIZE_PROMPT_V1
 from app.agent.schemas import MemoryExtraction, SessionSummary
 
 
@@ -15,7 +15,7 @@ def extract_memories(
     existing: list[str],
 ) -> MemoryExtraction:
     existing_text = "\n".join(f"- {x}" for x in existing) or "（暂无）"
-    prompt = MEMORY_EXTRACT_PROMPT_V1.format(
+    prompt = MEMORY_EXTRACT_PROMPT_V2.format(
         existing=existing_text, user_message=user_message, assistant_message=assistant_message
     )
     llm = chat_model.with_structured_output(MemoryExtraction, method="function_calling")

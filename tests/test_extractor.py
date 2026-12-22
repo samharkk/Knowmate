@@ -31,6 +31,7 @@ def test_extract_memories_uses_structured_output():
     assert model.schemas[0][1].get("method") == "function_calling"
     prompt_text = str(model.llm.calls[0][0].content)
     assert "已有记忆A" in prompt_text and "我习惯看表格" in prompt_text
+    assert "禁止从以下线索推断" in prompt_text  # V2：明确反例，防止从提问主题臆测用户兴趣
 
 
 def test_summarize_messages_uses_structured_output():

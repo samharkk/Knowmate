@@ -16,7 +16,7 @@ from app.agent.guard import (
 from app.agent.prompts import (
     AGENT_SYSTEM_PROMPT_V1,
     CHITCHAT_SYSTEM_PROMPT_V1,
-    GROUNDING_PROMPT_V1,
+    GROUNDING_PROMPT_V2,
     REFUSAL_TEMPLATE,
     ROUTER_PROMPT_V1,
     build_memory_block,
@@ -101,7 +101,7 @@ class KnowMateAgent:
 
     def _ground(self, question: str, answer: str, hits: list[SearchHit]) -> GroundingResult:
         evidence = "\n\n".join(f"[来源: {h.ref}]\n{h.content}" for h in hits)
-        prompt = GROUNDING_PROMPT_V1.format(question=question, evidence=evidence, answer=answer)
+        prompt = GROUNDING_PROMPT_V2.format(question=question, evidence=evidence, answer=answer)
         with self.tracer.span("guard", "grounding_check", input={"answer_chars": len(answer)}) as span:
             try:
                 result = self._invoke_structured(GroundingResult, [SystemMessage(content=prompt)])
