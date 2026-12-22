@@ -17,13 +17,20 @@ def _now_iso() -> str:
     return datetime.now(timezone.utc).isoformat(timespec="milliseconds")
 
 
+def _clean(text: str) -> str:
+    """去掉孤立的代理字符（例如 Windows 管道输入解码异常产生的字符），避免写文件失败。"""
+    return text.encode("utf-8", errors="replace").decode("utf-8")
+
+
 def _truncate(value: Any, limit: int = _TRUNCATE_LIMIT) -> Any:
     if isinstance(value, dict):
         return {str(k): _truncate(v, limit) for k, v in value.items()}
     if isinstance(value, (list, tuple)):
         return [_truncate(v, limit) for v in value]
-    if isinstance(value, str) and len(value) > limit:
-        return value[:limit] + "…(truncated)"
+    if isinstance(value, str):
+        value = _clean(value)
+        if len(value) > limit:
+            return value[:limit] + "…(truncated)"
     return value
 
 

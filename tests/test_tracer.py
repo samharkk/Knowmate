@@ -56,6 +56,15 @@ def test_truncates_long_output(tmp_path):
     assert text.endswith("…(truncated)")
 
 
+def test_lone_surrogates_do_not_break_trace_writing(tmp_path):
+    t = Tracer(tmp_path)
+    with t.start_trace("turn") as trace:
+        with t.span("tool", "weird") as s:
+            s.set_output({"text": "正常文本\udcaa结尾"})
+    spans = load_trace(tmp_path, trace.trace_id)
+    assert "正常文本" in [s for s in spans if s["name"] == "weird"][0]["output"]["text"]
+
+
 def test_list_and_load_trace(tmp_path):
     t = Tracer(tmp_path)
     with t.start_trace("turn") as trace:

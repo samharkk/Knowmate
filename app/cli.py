@@ -1,9 +1,21 @@
 import argparse
+import sys
 
 from app.runtime import build_runtime
 
 
+def _configure_io() -> None:
+    """Windows 下管道输入中文时默认走 locale 编码，容易产生乱码/代理字符；统一成 UTF-8。"""
+    for stream in (sys.stdin, sys.stdout):
+        if hasattr(stream, "reconfigure"):
+            try:
+                stream.reconfigure(encoding="utf-8", errors="replace")
+            except Exception:
+                pass
+
+
 def main() -> None:
+    _configure_io()
     parser = argparse.ArgumentParser(prog="python -m app.cli")
     parser.add_argument("--user", default="default")
     parser.add_argument("--session", default="cli")
