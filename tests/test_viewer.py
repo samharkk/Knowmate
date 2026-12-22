@@ -41,6 +41,17 @@ def test_analyze_trace_flags_missing_retrieval_and_missing_citation():
     assert analyze_trace(spans2, answer="有引用 [来源: a.md#0]") == []
 
 
+def test_analyze_trace_ignores_normal_grounding_check_but_flags_guard_events():
+    spans = [
+        _span("guard", "grounding_check", "g1", "root", output={"supported": True}),
+        _span("tool", "search_knowledge_base", "t1", "root"),
+    ]
+    assert analyze_trace(spans, answer="答案 [来源: a.md#0]") == []
+    spans.append(_span("guard", "guard.loop_repeat", "g2", "root"))
+    flags = analyze_trace(spans, answer="答案 [来源: a.md#0]")
+    assert flags == ["触发守卫: guard.loop_repeat"]
+
+
 def test_aggregate_stats(tmp_path):
     d = tmp_path / "2026-12-23"
     d.mkdir()

@@ -42,8 +42,9 @@ def analyze_trace(spans: list[dict], answer: str = "") -> list[str]:
     if needs_kb and not retrieval_called:
         flags.append("需要检索但未调用 search_knowledge_base")
     for s in spans:
-        if s.get("kind") == "guard":
-            flags.append(f"触发守卫: {s.get('name')}")
+        name = str(s.get("name", ""))
+        if s.get("kind") == "guard" and name.startswith("guard."):
+            flags.append(f"触发守卫: {name}")
     if any(s.get("kind") == "tool" and s.get("status") == "error" for s in spans):
         flags.append("存在工具执行错误")
     if retrieval_called and answer and "[来源" not in answer:
