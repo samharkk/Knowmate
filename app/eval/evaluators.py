@@ -70,8 +70,20 @@ def citation_accuracy(citations: list[str], valid_refs: list[str]) -> float | No
     return sum(1 for c in citations if c in valid) / len(citations)
 
 
-def is_correct_refusal(answer: str, citations: list[str]) -> bool:
-    return any(m in answer for m in REFUSAL_MARKERS) and not citations
+def is_correct_refusal(answer: str, citations: list[str], valid_refs: list[str] | None = None) -> bool:
+    """正确拒答：包含拒答表述，且没有编造引用。
+
+    拒答时可以用合法引用说明“知识库里目前有哪些内容”（例如“没有 Rust 资料，
+    库里有 Python/FastAPI 相关 [来源: fastapi-notes.md#0]”），这类不算错误。
+    """
+    if not any(m in answer for m in REFUSAL_MARKERS):
+        return False
+    if not citations:
+        return True
+    if valid_refs is None:
+        return False
+    valid = set(valid_refs)
+    return all(c in valid for c in citations)
 
 
 def is_hallucination(
@@ -86,6 +98,6 @@ def is_hallucination(
     valid = set(valid_refs)
     if any(c not in valid for c in citations):
         return True
-    if sample.category == "unanswerable" and not is_correct_refusal(answer, citations):
+    if sample.category == "unanswerable" and not is_correct_refusal(answer, citations, valid_refs):
         return True
     return False

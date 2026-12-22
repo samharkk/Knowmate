@@ -34,6 +34,8 @@ def test_citation_accuracy():
 def test_refusal_and_hallucination():
     assert is_correct_refusal("知识库中没有找到相关资料", []) is True
     assert is_correct_refusal("知识库中没有找到相关资料", ["a.md#0"]) is False
+    assert is_correct_refusal("没有找到相关资料 [来源: a.md#0]", ["a.md#0"], ["a.md#0"]) is True
+    assert is_correct_refusal("没有找到相关资料 [来源: fake.md#9]", ["fake.md#9"], ["a.md#0"]) is False
     assert is_correct_refusal("Pod 有 Pending/Running 等阶段", []) is False
 
     sample = EvalSample(id="q1", category="unanswerable", question="Q")

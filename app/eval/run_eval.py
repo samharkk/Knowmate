@@ -80,7 +80,7 @@ def compute_metrics(
         judge_reason=judge_reason,
         latency_ms=round(latency_ms, 1),
         hallucination=is_hallucination(sample, answer, citations, valid_refs, guards),
-        correct_refusal=is_correct_refusal(answer, citations) if sample.category == "unanswerable" else None,
+        correct_refusal=is_correct_refusal(answer, citations, valid_refs) if sample.category == "unanswerable" else None,
         hit=hit_at_k(sample.required_sources, retrieved_refs, top_k) if has_sources else None,
         recall_mrr=mrr(sample.required_sources, retrieved_refs) if has_sources else None,
         tool_acc=tool_selection_accuracy(sample.expected_tools, tool_names),
