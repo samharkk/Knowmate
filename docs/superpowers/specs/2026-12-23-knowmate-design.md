@@ -409,6 +409,11 @@ Chroma 集合：`knowledge`（知识库 + 笔记）、`memories`（记忆语义�
 
 **LangSmith**：不写代码开关；LangChain 原生支持，设置 `LANGCHAIN_TRACING_V2=true` 与 `LANGCHAIN_API_KEY` 环境变量即可自动上报。
 
+**运行期迭代（真实 bad case 驱动）**
+- `GROUNDING_PROMPT_V1` 被“以下内容来自通用知识”的免责声明绕过 → 升级 `GROUNDING_PROMPT_V2`（免责声明不免除核查），agent 改用 V2（详见 `docs/bad_cases.md` 案例 1）。
+- `MEMORY_EXTRACT_PROMPT_V1` 记忆抽取精确率仅 21%（从提问主题/笔记文件名臆测用户兴趣）→ 升级 `MEMORY_EXTRACT_PROMPT_V2`（严格准入规则 + 反例 + 语义去重），抽样 2/2 有效（详见 `docs/eval_reports/memory_extraction_precision.md`）。
+- 评测 `is_correct_refusal` 口径修正：拒答时允许用合法引用说明“知识库现有内容”，只有出现非法/编造引用才不算正确拒答。
+
 **实现计划文档**：
 - `docs/superpowers/plans/2026-12-23-knowmate-phase1-core.md`（Task 1–15：脚手架、tracer、入库、记忆、守卫、工具、Agent、CLI）
 - `docs/superpowers/plans/2026-12-23-knowmate-phase2-eval-delivery.md`（Task 1–7：评测、FastAPI、Streamlit、Docker、文档）

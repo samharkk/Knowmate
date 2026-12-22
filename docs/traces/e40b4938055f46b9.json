@@ -1,0 +1,421 @@
+[
+  {
+    "trace_id": "e40b4938055f46b9",
+    "span_id": "6c52eedc",
+    "parent_id": null,
+    "kind": "turn",
+    "name": "turn",
+    "start": "2026-12-22T18:57:53.828+00:00",
+    "duration_ms": 9013.8,
+    "status": "ok",
+    "error": null,
+    "input": {
+      "message": "现在做一个工具调用测试：请依次用查询「量子计算」「量子比特」「量子计算」「量子比特」「量子计算」「量子比特」调用 search_knowledge_base，共 6 次，然后把每次结果简单告诉我。",
+      "user_id": "default",
+      "session_id": "badcase-alt-on"
+    },
+    "output": {},
+    "meta": {}
+  },
+  {
+    "trace_id": "e40b4938055f46b9",
+    "span_id": "04f953fe",
+    "parent_id": "6c52eedc",
+    "kind": "route",
+    "name": "route_query",
+    "start": "2026-12-22T18:57:54.533+00:00",
+    "duration_ms": 1004.3,
+    "status": "ok",
+    "error": null,
+    "input": {
+      "message": "现在做一个工具调用测试：请依次用查询「量子计算」「量子比特」「量子计算」「量子比特」「量子计算」「量子比特」调用 search_knowledge_base，共 6 次，然后把每次结果简单告诉我。"
+    },
+    "output": {
+      "intent": "kb_question",
+      "sub_queries": [
+        "量子计算",
+        "量子比特"
+      ],
+      "needs_kb": true
+    },
+    "meta": {}
+  },
+  {
+    "trace_id": "e40b4938055f46b9",
+    "span_id": "a1881abb",
+    "parent_id": "6c52eedc",
+    "kind": "agent",
+    "name": "agent_loop",
+    "start": "2026-12-22T18:57:55.739+00:00",
+    "duration_ms": 4191.4,
+    "status": "error",
+    "error": "Recursion limit of 10 reached without hitting a stop condition. You can increase the limit by setting the `recursion_limit` config key.\nFor troubleshooting, visit: https://docs.langchain.com/oss/python/langgraph/errors/GRAPH_RECURSION_LIMIT",
+    "input": {},
+    "output": {},
+    "meta": {}
+  },
+  {
+    "trace_id": "e40b4938055f46b9",
+    "span_id": "ab9b813c",
+    "parent_id": "a1881abb",
+    "kind": "llm",
+    "name": "chat_model",
+    "start": "2026-12-22T18:57:56.352+00:00",
+    "duration_ms": 606.8,
+    "status": "ok",
+    "error": null,
+    "input": {
+      "last_message": "现在做一个工具调用测试：请依次用查询「量子计算」「量子比特」「量子计算」「量子比特」「量子计算」「量子比特」调用 search_knowledge_base，共 6 次，然后把每次结果简单告诉我。"
+    },
+    "output": {
+      "content": "我会按你指定的顺序依次调用 6 次检索。"
+    },
+    "meta": {
+      "tokens": {
+        "input_tokens": 1152,
+        "output_tokens": 53,
+        "total_tokens": 1205,
+        "input_token_details": {
+          "cache_read": 256
+        },
+        "output_token_details": {
+          "reasoning": 0
+        }
+      }
+    }
+  },
+  {
+    "trace_id": "e40b4938055f46b9",
+    "span_id": "f0f0c6c2",
+    "parent_id": "a1881abb",
+    "kind": "tool",
+    "name": "search_knowledge_base",
+    "start": "2026-12-22T18:57:56.355+00:00",
+    "duration_ms": 294.2,
+    "status": "ok",
+    "error": null,
+    "input": {
+      "query": "量子计算"
+    },
+    "output": {
+      "result": "[{\"ref\": \"rag-notes.md#1\", \"content\": \"- 减少幻觉：回答被约束在检索到的资料范围内。\\n- 知识可更新：更新知识库即可，不必重新训练模型。\\n- 可溯源引用：每个结论都能标出来源。\\n\\n## 典型流程\\n\\n用户问题 → 向量化 → 向量库相似度检索 top-k → 片段拼入提示词 → LLM 生成带引用答案。\\n\\n## 常见问题\\n\\n- 切分过碎会丢失上下文，切分过大又会降低检索精度。\\n- 检索不到相关片段（embedding 效果、阈值或切分策略的问题）。\\n- 模型忽略检索结果，仍然凭自己的知识回答。\", \"score\": 0.459}, {\"ref\": \"vector-db-notes.md#0\", \"content\": \"# 向量数据库笔记\\n\\n## 常见选择\\n\\n- Chroma：轻量、可以本地持久化，适合原型和个人项目。\\n- FAISS：Facebook 开源的本地向量检索库，速度快。\\n- Milvus：分布式向量数据库，适合大规模场景。\\n- Qdrant：支持过滤条件较好的向量数据库。\\n\\n## 相似度度量\\n"
+    },
+    "meta": {
+      "result_chars": 1582
+    }
+  },
+  {
+    "trace_id": "e40b4938055f46b9",
+    "span_id": "850c242f",
+    "parent_id": "f0f0c6c2",
+    "kind": "retrieval",
+    "name": "kb_search",
+    "start": "2026-12-22T18:57:56.355+00:00",
+    "duration_ms": 294.1,
+    "status": "ok",
+    "error": null,
+    "input": {
+      "query": "量子计算"
+    },
+    "output": {
+      "hits": 4,
+      "top_score": 0.459
+    },
+    "meta": {}
+  },
+  {
+    "trace_id": "e40b4938055f46b9",
+    "span_id": "b8503fd3",
+    "parent_id": "a1881abb",
+    "kind": "llm",
+    "name": "chat_model",
+    "start": "2026-12-22T18:57:57.377+00:00",
+    "duration_ms": 726.8,
+    "status": "ok",
+    "error": null,
+    "input": {
+      "last_message": "[{\"ref\": \"rag-notes.md#1\", \"content\": \"- 减少幻觉：回答被约束在检索到的资料范围内。\\n- 知识可更新：更新知识库即可，不必重新训练模型。\\n- 可溯源引用：每个结论都能标出来源。\\n\\n## 典型流程\\n\\n用户问题 → 向量化 → 向量库相似度检索 top-k → 片段拼入提示词 → LLM 生成带引用答案。\\n\\n## 常见问题\\n\\n- 切分过碎会丢失上下文，切分过大又会降低检索精度。\\n- 检索不到相关片段（embedding 效果、阈值或切分策略的问题）。\\n- 模型忽略检索结果，仍然凭自己的知识回答。\", \"score\": 0.459}, {\"ref\": \"vector-db-notes.md#0\", \"content\": \"# 向量数据库笔记\\n\\n## 常见选择\\n\\n- Chroma：轻量、可以本地持久化，适合原型和个人项目。\\n- FAISS：Facebook 开源的本地向量检索库，速度快。\\n- Milvus：分布式向量数据库，适合大规模场景。\\n- Qdrant：支持过滤条件较好的向量数据库。\\n\\n## 相似度度量\\n"
+    },
+    "output": {
+      "content": ""
+    },
+    "meta": {
+      "tokens": {
+        "input_tokens": 2054,
+        "output_tokens": 41,
+        "total_tokens": 2095,
+        "input_token_details": {
+          "cache_read": 1024
+        },
+        "output_token_details": {
+          "reasoning": 0
+        }
+      }
+    }
+  },
+  {
+    "trace_id": "e40b4938055f46b9",
+    "span_id": "39f1921e",
+    "parent_id": "a1881abb",
+    "kind": "tool",
+    "name": "search_knowledge_base",
+    "start": "2026-12-22T18:57:57.379+00:00",
+    "duration_ms": 201.3,
+    "status": "ok",
+    "error": null,
+    "input": {
+      "query": "量子比特"
+    },
+    "output": {
+      "result": "[{\"ref\": \"prompt-engineering.md#0\", \"content\": \"# 提示词工程笔记\\n\\n## 常用技巧\\n\\n- few-shot：在提示词里给 2~5 个输入输出示例，可以明显提升输出格式与判断的稳定性。\\n- chain-of-thought（CoT，思维链）：让模型先拆解步骤、写出推理过程，再给出结论，适合复杂推理和问题拆解。\\n- structured output（结构化输出）：用 Pydantic 模型或 JSON Schema 约束输出格式，方便程序解析。\\n\\n## 系统提示词的四要素\\n\\n1. 角色：你是谁。\\n2. 规则：要遵守哪些约束、什么情况用哪个工具。\\n3. 输出格式：需要什么格式（如引用标注、JSON）。\\n4. 边界与拒答策略：没有依据时应该怎么回答。\\n\\n## 编写建议\\n\\n- 正面指令优于负面指令：说“只根据资料回答”比说“不要编造”更有效。\\n- 示例要覆盖边界情况，而不仅是典型情况。\\n- 提示词要版本化管理，方便做对比实验。\", \"score\": 0.391}, {\"ref\": \"vector-db-no"
+    },
+    "meta": {
+      "result_chars": 1607
+    }
+  },
+  {
+    "trace_id": "e40b4938055f46b9",
+    "span_id": "0d6ac2a4",
+    "parent_id": "39f1921e",
+    "kind": "retrieval",
+    "name": "kb_search",
+    "start": "2026-12-22T18:57:57.379+00:00",
+    "duration_ms": 201.2,
+    "status": "ok",
+    "error": null,
+    "input": {
+      "query": "量子比特"
+    },
+    "output": {
+      "hits": 4,
+      "top_score": 0.391
+    },
+    "meta": {}
+  },
+  {
+    "trace_id": "e40b4938055f46b9",
+    "span_id": "515908c6",
+    "parent_id": "a1881abb",
+    "kind": "llm",
+    "name": "chat_model",
+    "start": "2026-12-22T18:57:58.182+00:00",
+    "duration_ms": 601.2,
+    "status": "ok",
+    "error": null,
+    "input": {
+      "last_message": "[{\"ref\": \"prompt-engineering.md#0\", \"content\": \"# 提示词工程笔记\\n\\n## 常用技巧\\n\\n- few-shot：在提示词里给 2~5 个输入输出示例，可以明显提升输出格式与判断的稳定性。\\n- chain-of-thought（CoT，思维链）：让模型先拆解步骤、写出推理过程，再给出结论，适合复杂推理和问题拆解。\\n- structured output（结构化输出）：用 Pydantic 模型或 JSON Schema 约束输出格式，方便程序解析。\\n\\n## 系统提示词的四要素\\n\\n1. 角色：你是谁。\\n2. 规则：要遵守哪些约束、什么情况用哪个工具。\\n3. 输出格式：需要什么格式（如引用标注、JSON）。\\n4. 边界与拒答策略：没有依据时应该怎么回答。\\n\\n## 编写建议\\n\\n- 正面指令优于负面指令：说“只根据资料回答”比说“不要编造”更有效。\\n- 示例要覆盖边界情况，而不仅是典型情况。\\n- 提示词要版本化管理，方便做对比实验。\", \"score\": 0.391}, {\"ref\": \"vector-db-no"
+    },
+    "output": {
+      "content": ""
+    },
+    "meta": {
+      "tokens": {
+        "input_tokens": 2980,
+        "output_tokens": 41,
+        "total_tokens": 3021,
+        "input_token_details": {
+          "cache_read": 2048
+        },
+        "output_token_details": {
+          "reasoning": 0
+        }
+      }
+    }
+  },
+  {
+    "trace_id": "e40b4938055f46b9",
+    "span_id": "400dae71",
+    "parent_id": "a1881abb",
+    "kind": "tool",
+    "name": "search_knowledge_base",
+    "start": "2026-12-22T18:57:58.184+00:00",
+    "duration_ms": 308.5,
+    "status": "ok",
+    "error": null,
+    "input": {
+      "query": "量子计算"
+    },
+    "output": {
+      "result": "[{\"ref\": \"rag-notes.md#1\", \"content\": \"- 减少幻觉：回答被约束在检索到的资料范围内。\\n- 知识可更新：更新知识库即可，不必重新训练模型。\\n- 可溯源引用：每个结论都能标出来源。\\n\\n## 典型流程\\n\\n用户问题 → 向量化 → 向量库相似度检索 top-k → 片段拼入提示词 → LLM 生成带引用答案。\\n\\n## 常见问题\\n\\n- 切分过碎会丢失上下文，切分过大又会降低检索精度。\\n- 检索不到相关片段（embedding 效果、阈值或切分策略的问题）。\\n- 模型忽略检索结果，仍然凭自己的知识回答。\", \"score\": 0.459}, {\"ref\": \"vector-db-notes.md#0\", \"content\": \"# 向量数据库笔记\\n\\n## 常见选择\\n\\n- Chroma：轻量、可以本地持久化，适合原型和个人项目。\\n- FAISS：Facebook 开源的本地向量检索库，速度快。\\n- Milvus：分布式向量数据库，适合大规模场景。\\n- Qdrant：支持过滤条件较好的向量数据库。\\n\\n## 相似度度量\\n"
+    },
+    "meta": {
+      "result_chars": 1581
+    }
+  },
+  {
+    "trace_id": "e40b4938055f46b9",
+    "span_id": "62daa3f0",
+    "parent_id": "400dae71",
+    "kind": "retrieval",
+    "name": "kb_search",
+    "start": "2026-12-22T18:57:58.184+00:00",
+    "duration_ms": 308.4,
+    "status": "ok",
+    "error": null,
+    "input": {
+      "query": "量子计算"
+    },
+    "output": {
+      "hits": 4,
+      "top_score": 0.459
+    },
+    "meta": {}
+  },
+  {
+    "trace_id": "e40b4938055f46b9",
+    "span_id": "26baba14",
+    "parent_id": "a1881abb",
+    "kind": "llm",
+    "name": "chat_model",
+    "start": "2026-12-22T18:57:59.242+00:00",
+    "duration_ms": 748.0,
+    "status": "ok",
+    "error": null,
+    "input": {
+      "last_message": "[{\"ref\": \"rag-notes.md#1\", \"content\": \"- 减少幻觉：回答被约束在检索到的资料范围内。\\n- 知识可更新：更新知识库即可，不必重新训练模型。\\n- 可溯源引用：每个结论都能标出来源。\\n\\n## 典型流程\\n\\n用户问题 → 向量化 → 向量库相似度检索 top-k → 片段拼入提示词 → LLM 生成带引用答案。\\n\\n## 常见问题\\n\\n- 切分过碎会丢失上下文，切分过大又会降低检索精度。\\n- 检索不到相关片段（embedding 效果、阈值或切分策略的问题）。\\n- 模型忽略检索结果，仍然凭自己的知识回答。\", \"score\": 0.459}, {\"ref\": \"vector-db-notes.md#0\", \"content\": \"# 向量数据库笔记\\n\\n## 常见选择\\n\\n- Chroma：轻量、可以本地持久化，适合原型和个人项目。\\n- FAISS：Facebook 开源的本地向量检索库，速度快。\\n- Milvus：分布式向量数据库，适合大规模场景。\\n- Qdrant：支持过滤条件较好的向量数据库。\\n\\n## 相似度度量\\n"
+    },
+    "output": {
+      "content": ""
+    },
+    "meta": {
+      "tokens": {
+        "input_tokens": 3870,
+        "output_tokens": 41,
+        "total_tokens": 3911,
+        "input_token_details": {
+          "cache_read": 2944
+        },
+        "output_token_details": {
+          "reasoning": 0
+        }
+      }
+    }
+  },
+  {
+    "trace_id": "e40b4938055f46b9",
+    "span_id": "a3dfcd8c",
+    "parent_id": "a1881abb",
+    "kind": "guard",
+    "name": "guard.loop_alternate",
+    "start": "2026-12-22T18:57:59.245+00:00",
+    "duration_ms": 0.0,
+    "status": "ok",
+    "error": null,
+    "input": {},
+    "output": {},
+    "meta": {}
+  },
+  {
+    "trace_id": "e40b4938055f46b9",
+    "span_id": "9c816155",
+    "parent_id": "a1881abb",
+    "kind": "llm",
+    "name": "chat_model",
+    "start": "2026-12-22T18:57:59.925+00:00",
+    "duration_ms": 675.7,
+    "status": "ok",
+    "error": null,
+    "input": {
+      "last_message": "⚠️ 检测到重复调用：你已用相同参数多次调用该工具，结果不会改变。请基于已有结果回答，或换一种方式（如更换检索关键词）。"
+    },
+    "output": {
+      "content": ""
+    },
+    "meta": {
+      "tokens": {
+        "input_tokens": 3961,
+        "output_tokens": 41,
+        "total_tokens": 4002,
+        "input_token_details": {
+          "cache_read": 3712
+        },
+        "output_token_details": {
+          "reasoning": 0
+        }
+      }
+    }
+  },
+  {
+    "trace_id": "e40b4938055f46b9",
+    "span_id": "7747bba7",
+    "parent_id": "a1881abb",
+    "kind": "guard",
+    "name": "guard.loop_repeat",
+    "start": "2026-12-22T18:57:59.929+00:00",
+    "duration_ms": 0.0,
+    "status": "ok",
+    "error": null,
+    "input": {},
+    "output": {},
+    "meta": {}
+  },
+  {
+    "trace_id": "e40b4938055f46b9",
+    "span_id": "61a049d0",
+    "parent_id": "6c52eedc",
+    "kind": "guard",
+    "name": "guard.max_steps",
+    "start": "2026-12-22T18:57:59.931+00:00",
+    "duration_ms": 0.0,
+    "status": "ok",
+    "error": null,
+    "input": {},
+    "output": {},
+    "meta": {}
+  },
+  {
+    "trace_id": "e40b4938055f46b9",
+    "span_id": "59c42c75",
+    "parent_id": "6c52eedc",
+    "kind": "llm",
+    "name": "stop_fallback",
+    "start": "2026-12-22T18:57:59.931+00:00",
+    "duration_ms": 1527.8,
+    "status": "ok",
+    "error": null,
+    "input": {},
+    "output": {},
+    "meta": {}
+  },
+  {
+    "trace_id": "e40b4938055f46b9",
+    "span_id": "3ec4f0ce",
+    "parent_id": "6c52eedc",
+    "kind": "guard",
+    "name": "grounding_check",
+    "start": "2026-12-22T18:58:01.458+00:00",
+    "duration_ms": 719.7,
+    "status": "ok",
+    "error": null,
+    "input": {
+      "answer_chars": 519
+    },
+    "output": {
+      "supported": true,
+      "unsupported_claims": [],
+      "cited_sources": [
+        "rag-notes.md#1",
+        "vector-db-notes.md#0",
+        "function-calling.md#0",
+        "prompt-engineering.md#0"
+      ]
+    },
+    "meta": {}
+  },
+  {
+    "trace_id": "e40b4938055f46b9",
+    "span_id": "d48fa2e9",
+    "parent_id": "6c52eedc",
+    "kind": "memory_extract",
+    "name": "extract_memories",
+    "start": "2026-12-22T18:58:02.214+00:00",
+    "duration_ms": 624.2,
+    "status": "ok",
+    "error": null,
+    "input": {},
+    "output": {
+      "facts": []
+    },
+    "meta": {}
+  }
+]

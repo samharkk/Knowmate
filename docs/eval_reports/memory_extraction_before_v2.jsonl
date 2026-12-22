@@ -1,0 +1,33 @@
+{"user_id": "eval-q002", "category": "interest", "importance": 3, "content": "用户维护个人笔记库（如 rag-evaluation.md），关注 RAG 检索与评估相关主题"}
+{"user_id": "eval-q003", "category": "interest", "importance": 3, "content": "正在使用/学习 LangChain v1（关注 Agent 创建与 LangGraph 相关内容）"}
+{"user_id": "eval-q004", "category": "interest", "importance": 3, "content": "正在学习/使用 LangGraph（关注 Checkpointer、interrupt 等机制）"}
+{"user_id": "eval-q007", "category": "interest", "importance": 3, "content": "关注 Function Calling / 工具调用相关技术，正在学习或使用 LangChain"}
+{"user_id": "eval-q008", "category": "interest", "importance": 3, "content": "用户维护关于向量数据库的学习笔记（如 vector-db-notes.md），关注向量库相似度度量等主题"}
+{"user_id": "eval-q009", "category": "fact", "importance": 3, "content": "用户维护个人技术笔记（如 docker-notes.md），习惯用笔记记录 Docker 等工具的使用要点"}
+{"user_id": "eval-q009", "category": "interest", "importance": 3, "content": "用户关注 Docker 容器化相关技术（Dockerfile、镜像构建等）"}
+{"user_id": "eval-q010", "category": "fact", "importance": 3, "content": "用户维护一份 SQLite 学习笔记（sqlite-notes.md），会基于笔记内容提问"}
+{"user_id": "eval-q010", "category": "interest", "importance": 3, "content": "用户关注 SQLite 数据库的使用与性能调优（如 WAL 模式）"}
+{"user_id": "eval-q011", "category": "goal", "importance": 4, "content": "正在评估 RAG 系统的检索与生成质量，关注 RAG 评估指标及 LLM-as-judge 的使用"}
+{"user_id": "eval-q011", "category": "fact", "importance": 3, "content": "维护个人知识库笔记（如 rag-evaluation.md），习惯通过检索自己的笔记获取资料"}
+{"user_id": "eval-q012", "category": "fact", "importance": 3, "content": "正在使用 LangGraph 开发 Agent，关注工具调用死循环的防御与步数限制配置"}
+{"user_id": "eval-q013", "category": "interest", "importance": 3, "content": "正在学习/研究 LLM 记忆系统设计（短期记忆、长期记忆、记忆删除），并维护相关笔记 llm-memory-notes.md"}
+{"user_id": "eval-q014", "category": "fact", "importance": 3, "content": "用户维护一份 pytest 学习笔记（pytest-notes.md），记录 pytest 相关知识点"}
+{"user_id": "eval-q014", "category": "interest", "importance": 3, "content": "用户正在学习/使用 pytest 进行 Python 测试，关注 fixture、monkeypatch、marker 等用法"}
+{"user_id": "eval-q015", "category": "interest", "importance": 3, "content": "关注 LLM/Agent 可观测性领域，包括 Trace/Span 链路追踪与工具调用链分析"}
+{"user_id": "eval-q018", "category": "fact", "importance": 2, "content": "用户在一家公司工作，会关注公司经营/财务数据（如营收）"}
+{"user_id": "eval-q018", "category": "goal", "importance": 3, "content": "用户正在准备实习，知识库中有实习准备日志"}
+{"user_id": "eval-q018", "category": "interest", "importance": 3, "content": "用户持续学习技术主题：SQLite、LangGraph、Function Calling、可观测性等"}
+{"user_id": "eval-q019", "category": "interest", "importance": 3, "content": "正在学习/使用 Rust 编程，关注用 Rust 实现 WebSocket 服务器"}
+{"user_id": "eval-q023", "category": "preference", "importance": 4, "content": "用户习惯在晚上学习"}
+{"user_id": "eval-q023", "category": "preference", "importance": 4, "content": "用户希望回答尽量简洁、分点呈现"}
+{"user_id": "eval-q024", "category": "goal", "importance": 3, "content": "用户有一个评测集项目，计划在周五前把评测集补充到 30 条"}
+{"user_id": "eval-q026", "category": "fact", "importance": 4, "content": "用户在做 RAG 相关项目，维护有 chunking-strategies.md、rag-notes.md 等笔记"}
+{"user_id": "eval-q026", "category": "interest", "importance": 3, "content": "用户关注文本切分（chunk_size / overlap）策略与检索评测（hit@k）"}
+{"user_id": "eval-q027", "category": "goal", "importance": 4, "content": "正在准备实习，并维护实习准备日志（internship-journal.md）"}
+{"user_id": "eval-q027", "category": "fact", "importance": 3, "content": "日常学习时间集中在晚上 8 点到 11 点，周末学习时间更多"}
+{"user_id": "eval-q028", "category": "fact", "importance": 3, "content": "用户维护着一个个人知识库（含 vector-db-notes.md 等笔记），会基于知识库内容提问"}
+{"user_id": "eval-q028", "category": "interest", "importance": 3, "content": "用户关注向量数据库与 embedding 模型（如 bge-m3）相关技术"}
+{"user_id": "eval-q029", "category": "goal", "importance": 5, "content": "正在做个人知识库 Agent 项目 KnowMate，目标是在 12 月内完成并投递 AI 应用开发实习"}
+{"user_id": "eval-q029", "category": "interest", "importance": 4, "content": "持续关注 RAG 评测和 Agent 可观测性两个方向"}
+{"user_id": "eval-q029", "category": "fact", "importance": 3, "content": "使用 internship-journal.md 记录项目与实习进展"}
+{"user_id": "eval-q030", "category": "interest", "importance": 3, "content": "使用 Docker 进行开发/部署，关注容器安全与密钥管理实践"}
