@@ -3,7 +3,11 @@
 用法：.venv/Scripts/python.exe scripts/smoke_llm.py
 需要 .env 中配置 DEEPSEEK_API_KEY 与 SILICONFLOW_API_KEY。
 """
+import sys
+from pathlib import Path
 from typing import Literal
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 from langchain_core.messages import HumanMessage, SystemMessage
 from langchain_core.tools import tool
