@@ -382,3 +382,33 @@ Chroma 集合：`knowledge`（知识库 + 笔记）、`memories`（记忆语义�
 2. **架构取舍**：为什么用 LangChain 而不手写 loop；为什么自研 tracer 而不是直接 LangSmith；为什么 SQLite + Chroma 双写记忆。
 3. **数据说话**：baseline vs full 的幻觉率、循环率、要点覆盖率对比；每个优化点对应一个评测指标。
 4. **踩坑**：bad case 文档里的根因分析和修复过程是最真实的工程能力证明。
+
+## 13. 实现阶段补充（2026-12-23 定稿）
+
+编写实现计划时对原设计做的细化，以下为最终口径：
+
+**新增文件（在 4.1 目录树基础上的补充）**
+- `app/runtime.py`：`build_runtime()` 统一装配所有真实依赖，API / UI / CLI / 评测共用。
+- `app/cli.py`：终端对话入口（`python -m app.cli`）。
+- `app/ingest/cli.py`：入库/检索命令行（`python -m app.ingest.cli ingest|list|search|delete`）。
+- `app/memory/db.py`、`notes.py`、`vector_index.py`、`extractor.py`：数据库与 schema、笔记存储、记忆向量索引适配、记忆抽取与摘要的 LLM 辅助函数。
+- `app/observability/callbacks.py`：LangChain 回调，把 Agent 内部每次 LLM 调用记成 `llm` span（含耗时与 token）。
+- `app/agent/basic_rag.py`：裸 RAG 基线，供评测 `baseline` 配置使用。
+- `scripts/smoke_llm.py`：真实 API 冒烟脚本；`pytest.ini`：注册 `integration` marker 并默认跳过。
+- `tests/conftest.py`：确定性离线 `FakeEmbeddings`。
+
+**配置项补充**：`Settings` 新增 `grounding_enabled`（评测 `no_grounding` 消融开关）与 `alternate_window`（A→B→A→B 交替循环检测窗口，默认 4）。
+
+**结构化输出**：所有 `with_structured_output` 统一显式传 `method="function_calling"`，并封装 `_invoke_structured`（失败重试 1 次后由调用方兜底）。
+
+**工作流细化**：路由输出的 `sub_queries` 会拼进 Agent system prompt 作为“参考拆解的子问题”；`TurnResult` 增加 `tool_names`、`retrieved_refs`、`valid_refs` 字段供评测与 Trace 分析使用。
+
+**Span 类型**：在 `turn / route / llm / tool / retrieval / guard / memory_extract` 之外增加 `agent`、`summary`；工具错误通过 `guard.tool_error` 事件记录。
+
+**幻觉率口径（评测）**：规则判定——存在 `grounding_failed` 守卫 / 引用了本轮未检索到的来源 / unanswerable 题目未正确拒答，任一成立即记为幻觉；另设“记忆抽取精确率”为人工抽样检查（导出 full 评测产生的记忆逐条判定），结果写入 `docs/eval_reports/memory_extraction_precision.md`。
+
+**LangSmith**：不写代码开关；LangChain 原生支持，设置 `LANGCHAIN_TRACING_V2=true` 与 `LANGCHAIN_API_KEY` 环境变量即可自动上报。
+
+**实现计划文档**：
+- `docs/superpowers/plans/2026-12-23-knowmate-phase1-core.md`（Task 1–15：脚手架、tracer、入库、记忆、守卫、工具、Agent、CLI）
+- `docs/superpowers/plans/2026-12-23-knowmate-phase2-eval-delivery.md`（Task 1–7：评测、FastAPI、Streamlit、Docker、文档）
